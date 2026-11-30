@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,106 +6,280 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GFunction Update</title>
 
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
+:root {
+    --ink: #20283a;
+    --muted: #8490a5;
+    --orange: #ff744f;
+    --orange-dark: #f45b3c;
+    --blue: #a9c8ff;
+    --green: #70cba7;
+    --border: rgba(91,112,150,.12);
+    --shadow: 0 20px 60px rgba(67,87,130,.11);
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background: #f1f3f6;
-    color: #222;
-    padding: 30px 15px;
+    min-height: 100vh;
+    padding: 35px 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(ellipse at 8% 5%, rgba(255,190,169,.35), transparent 35%),
+        radial-gradient(ellipse at 95% 12%, rgba(174,202,255,.42), transparent 37%),
+        radial-gradient(ellipse at 50% 100%, rgba(211,199,255,.28), transparent 40%),
+        #f5f7fc;
+    background-attachment: fixed;
 }
 
 .container {
-    max-width: 500px;
-    margin: 30px auto;
-    background: white;
-    padding: 30px;
-    border-radius: 22px;
-    box-shadow: 0 5px 25px #00000010;
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    max-width: 470px;
+    padding: 38px 34px 28px;
     text-align: center;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 32px;
+    background: rgba(255,255,255,.78);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    box-shadow: var(--shadow);
+    animation: appear .65s ease both;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.container::before {
+    content: "";
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    top: -135px;
+    right: -100px;
+    border-radius: 50%;
+    background: rgba(169,200,255,.25);
+    pointer-events: none;
+}
+
+.container::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    bottom: -120px;
+    left: -90px;
+    border-radius: 50%;
+    background: rgba(255,151,121,.15);
+    pointer-events: none;
+}
+
+.logo {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 20px;
+    border: 1px solid rgba(255,255,255,.9);
+    border-radius: 25px;
+    background: linear-gradient(145deg,#fff,#edf3ff);
+    box-shadow: 0 9px 25px rgba(67,87,130,.10);
 }
 
 .logo img {
-    width: 80px;
-    height: 80px;
+    width: 65px;
+    height: 65px;
     object-fit: contain;
 }
 
 h1 {
-    margin-bottom: 5px;
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(29px, 7vw, 36px);
+    font-weight: 800;
+    letter-spacing: -1.3px;
 }
 
 .subtitle {
-    color: #777;
-    margin-bottom: 30px;
+    position: relative;
+    z-index: 1;
+    margin: 9px 0 28px;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
 }
 
 .version-box {
-    background: #f5f7fa;
-    padding: 20px;
-    border-radius: 15px;
-    margin: 20px 0;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+    margin: 25px 0;
+    padding: 23px 15px;
+    border: 1px solid rgba(255,255,255,.95);
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 90% 0%,rgba(169,200,255,.27),transparent 50%),
+        linear-gradient(135deg,rgba(255,255,255,.95),rgba(239,244,253,.8));
+    box-shadow: 0 8px 24px rgba(67,87,130,.055);
+}
+
+.version-box p {
+    margin: 0;
+    color: #7888a3;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
 .version {
-    font-size: 25px;
-    font-weight: bold;
-    margin: 10px 0;
+    margin: 12px 0 7px;
+    color: var(--ink);
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(27px, 7vw, 35px);
+    font-weight: 800;
+    letter-spacing: -1px;
+    overflow-wrap: anywhere;
 }
 
 .status {
-    color: #777;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    color: #8290a6;
+    font-size: 12px;
+}
+
+input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    margin-top: 5px;
+    padding: 16px 17px;
+    border: 1px solid rgba(123,145,180,.2);
+    border-radius: 15px;
+    outline: none;
+    color: var(--ink);
+    background: rgba(255,255,255,.85);
+    font-family: 'DM Sans', sans-serif;
     font-size: 14px;
+    transition: .25s ease;
+}
+
+input::placeholder {
+    color: #a4afc0;
+}
+
+input:focus {
+    border-color: rgba(255,116,79,.6);
+    background: white;
+    box-shadow: 0 0 0 4px rgba(255,116,79,.09);
 }
 
 button {
+    position: relative;
+    z-index: 1;
     width: 100%;
-    padding: 15px;
-    border: none;
-    border-radius: 12px;
-    background: #2878f0;
+    min-height: 52px;
+    margin-top: 13px;
+    padding: 14px 18px;
+    border: 0;
+    border-radius: 16px;
     color: white;
-    font-size: 16px;
+    background: linear-gradient(115deg,#ff9779,#ff6749);
+    box-shadow: 0 8px 20px rgba(255,110,75,.22);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
     cursor: pointer;
-    margin-top: 12px;
+    transition: transform .25s ease, box-shadow .25s ease;
 }
 
 button:hover {
-    background: #1764d5;
+    transform: translateY(-3px);
+    box-shadow: 0 13px 26px rgba(255,110,75,.3);
+}
+
+button:active {
+    transform: scale(.98);
 }
 
 .download {
     display: none;
-    background: #18a558;
+    background: linear-gradient(115deg,#78d6b1,#43b88c);
+    box-shadow: 0 8px 20px rgba(67,184,140,.2);
 }
 
 .download:hover {
-    background: #128746;
-}
-
-input {
-    width: 100%;
-    padding: 13px;
-    border: 1px solid #ddd;
-    border-radius: 10px;
-    font-size: 15px;
-    margin-top: 10px;
+    box-shadow: 0 13px 26px rgba(67,184,140,.3);
 }
 
 .message {
-    margin-top: 20px;
-    font-size: 14px;
-    color: #666;
+    position: relative;
+    z-index: 1;
+    min-height: 22px;
+    margin-top: 19px;
+    color: #7888a3;
+    font-size: 13px;
+    line-height: 1.6;
 }
 
 footer {
-    margin-top: 30px;
-    color: #999;
-    font-size: 12px;
+    position: relative;
+    z-index: 1;
+    margin-top: 27px;
+    padding-top: 19px;
+    border-top: 1px solid var(--border);
+    color: #a0aabc;
+    font-size: 11px;
+    letter-spacing: .3px;
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 18px 13px;
+    }
+
+    .container {
+        padding: 30px 21px 23px;
+        border-radius: 27px;
+    }
+
+    .version-box {
+        padding: 21px 12px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+    }
 }
 </style>
 </head>
@@ -114,8 +289,8 @@ footer {
 <div class="container">
 
     <div class="logo">
-    <img src="gfunction%20logo.png" alt="GFunction Lite">
-</div>
+        <img src="gfunction%20logo.png" alt="GFunction Lite">
+    </div>
 
     <h1>GFunction Update</h1>
     <p class="subtitle">Actualizador oficial de GFunction Lite</p>
@@ -127,10 +302,10 @@ footer {
     </div>
 
     <input
-    type="text"
-    id="installedVersion"
-    placeholder="Pega el resultado del comando INFO"
->
+        type="text"
+        id="installedVersion"
+        placeholder="Pega el resultado del comando INFO"
+    >
 
     <button onclick="checkUpdate()">
         Buscar actualizaciones
@@ -153,13 +328,10 @@ const GITHUB_OWNER = "maximo205416";
 const GITHUB_REPO = "GFunction-Lite";
 const GITHUB_BRANCH = "main";
 
-// Carpeta donde están los archivos de versiones.
-// Si están en la raíz del repositorio, déjalo vacío.
 const VERSIONS_PATH = "";
 
 let latestFile = null;
 
-// Convierte los nombres de archivo en versiones comparables.
 function parseVersion(filename) {
     const match = filename.match(
         /^GFunction-Lite_V(\d+)\.(\d+)(?:\.(\d+))?(?:_Beta(\d+))?\.txt$/i
@@ -176,9 +348,6 @@ function parseVersion(filename) {
     };
 }
 
-// Compara dos versiones.
-// Una versión estable tiene prioridad sobre las betas
-// de exactamente el mismo número.
 function compareVersions(a, b) {
     for (const key of ["major", "minor", "patch"]) {
         if (a[key] !== b[key]) {
@@ -210,7 +379,6 @@ function formatVersion(version) {
     return result;
 }
 
-// Consulta GitHub y detecta la versión más reciente.
 async function loadVersions() {
     const latestElement = document.getElementById("latestVersion");
     const statusElement = document.getElementById("versionStatus");
@@ -264,7 +432,6 @@ async function loadVersions() {
     }
 }
 
-// Comprueba la versión introducida por el usuario.
 async function checkUpdate() {
     const input = document.getElementById("installedVersion").value.trim();
     const message = document.getElementById("message");
@@ -274,16 +441,16 @@ async function checkUpdate() {
     message.textContent = "Comprobando...";
 
     const match = input.match(
-    /^GFunction Lite V(\d+)\.(\d+)(?:\.(\d+))?(?: Beta\s*(\d+))?(?: (Trial Test))?$/i
-);
+        /^GFunction Lite V(\d+)\.(\d+)(?:\.(\d+))?(?: Beta\s*(\d+))?(?: (Trial Test))?$/i
+    );
 
-const installed = match ? {
-    major: Number(match[1]),
-    minor: Number(match[2]),
-    patch: Number(match[3] || 0),
-    beta: match[4] !== undefined ? Number(match[4]) : null,
-    trialTest: Boolean(match[5])
-} : null;
+    const installed = match ? {
+        major: Number(match[1]),
+        minor: Number(match[2]),
+        patch: Number(match[3] || 0),
+        beta: match[4] !== undefined ? Number(match[4]) : null,
+        trialTest: Boolean(match[5])
+    } : null;
 
     if (!installed) {
         message.textContent = "Introduce una versión válida. Ejemplo: V1.2 Beta3";
@@ -297,26 +464,21 @@ const installed = match ? {
     const comparison = compareVersions(latest, installed);
 
     if (comparison > 0) {
-        message.textContent =
-            "¡Hay una actualización disponible!";
+        message.textContent = "¡Hay una actualización disponible!";
         button.style.display = "block";
     } else if (comparison === 0) {
-        message.textContent =
-            "Ya tienes la última versión.";
+        message.textContent = "Ya tienes la última versión.";
     } else {
-        message.textContent =
-            "Tu versión es superior a la última publicada en GitHub.";
+        message.textContent = "Tu versión es superior a la última publicada en GitHub.";
     }
 }
 
-// Descarga el archivo detectado.
 function downloadUpdate() {
     if (!latestFile || !latestFile.download_url) return;
 
     window.location.href = latestFile.download_url;
 }
 
-// Buscar la última versión al abrir la página.
 loadVersions();
 </script>
 
