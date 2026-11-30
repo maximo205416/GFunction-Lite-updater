@@ -473,11 +473,46 @@ async function checkUpdate() {
     }
 }
 
-function downloadUpdate() {
+
+async function downloadUpdate() {
     if (!latestFile || !latestFile.download_url) return;
 
-    window.location.href = latestFile.download_url;
+    const button = document.getElementById("downloadButton");
+    const message = document.getElementById("message");
+
+    button.disabled = true;
+    button.textContent = "Preparando descarga...";
+    
+    try {
+        const response = await fetch(latestFile.download_url);
+
+        if (!response.ok) {
+            throw new Error("No se pudo descargar el archivo.");
+        }
+
+        const blob = await response.blob();
+        const fileURL = URL.createObjectURL(blob);
+
+        const link = document.createElement("a");
+        link.href = fileURL;
+        link.download = latestFile.name;
+
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(fileURL), 1000);
+
+        message.textContent = "¡Descarga iniciada correctamente.";
+
+    } catch (error) {
+        message.textContent = "No se pudo descargar. Comprueba tu conexión e inténtalo de nuevo.";
+    } finally {
+        button.disabled = false;
+        button.textContent = "Descargar actualización";
+    }
 }
+
 
 loadVersions();
 </script>
